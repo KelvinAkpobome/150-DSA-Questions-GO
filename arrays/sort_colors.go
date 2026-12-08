@@ -9,18 +9,14 @@ func SortColors(nums []int) {
 	i := 0
 
 	for i <= rBd {
-		val := nums[i]
-
-		if val < pvt {
+		if nums[i] < pvt {
 			if i > lBd {
 				nums[lBd], nums[i] = nums[i], nums[lBd]
 			}
 			lBd++
 			i++
-		} else if val > pvt {
-			temp := nums[rBd]
-			nums[rBd] = val
-			nums[i] = temp
+		} else if nums[i] > pvt {
+			nums[rBd], nums[i] = nums[i], nums[rBd]
 			rBd--
 		} else {
 			i++
